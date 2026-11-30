@@ -243,8 +243,8 @@ fantrax_id,player,mlb,pos,slot,status,owner,team
 03ojr,Vladimir Guerrero Jr.,TOR,1B,1B,RESERVE,CJF,The Real Doctor
 0597k,Nick Gonzales,PIT,3B,2B,ACTIVE,CJF,The Real Doctor
 02c2r,Carlos Rodon,NYY,SP,SP,INJURED_RESERVE,CJF,The Real Doctor
-02n4s,Matthew Boyd,CHC,SP,SP,ACTIVE,CJF,The Real Doctor
-02bx4,Clay Holmes,CHC,SP,SP,INJURED_RESERVE,CJF,The Real Doctor
+02n4s,Matthew Boyd,TB,SP,SP,ACTIVE,CJF,The Real Doctor
+02bx4,Clay Holmes,LAD,SP,SP,INJURED_RESERVE,CJF,The Real Doctor
 03dc4,Freddy Peralta,BAL,SP,SP,RESERVE,CJF,The Real Doctor
 05u9z,Roman Anthony,BOS,LF,OF,INJURED_RESERVE,CJF,The Real Doctor
 04azv,Jake Burger,TEX,1B,1B,ACTIVE,CJF,The Real Doctor
