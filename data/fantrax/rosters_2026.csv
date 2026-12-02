@@ -50,7 +50,7 @@ fantrax_id,player,mlb,pos,slot,status,owner,team
 04pmu,Ryan Jeffers,MIN,C,UT,ACTIVE,CH,Charlie Hustle
 0510l,Emerson Hancock,SEA,SP,SP,INJURED_RESERVE,CH,Charlie Hustle
 03qpi,Patrick Sandoval,COL,SP,SP,ACTIVE,CH,Charlie Hustle
-04pst,Jarren Duran,BOS,LF,OF,ACTIVE,CH,Charlie Hustle
+04pst,Jarren Duran,SD,LF,OF,ACTIVE,CH,Charlie Hustle
 04yig,Brooks Lee,MIN,3B,UT,RESERVE,BAMBI,The Great Bambi
 06plc,Sam Antonacci,CHW,LF,2B,ACTIVE,BAMBI,The Great Bambi
 041ma,Cole Ragans,KC,SP,SP,INJURED_RESERVE,BAMBI,The Great Bambi
@@ -267,7 +267,7 @@ fantrax_id,player,mlb,pos,slot,status,owner,team
 03wha,Ronald Acuna Jr.,ATL,RF,OF,ACTIVE,GK,Gotham Knights
 05y4b,Caleb Durbin,BOS,3B,3B,ACTIVE,GK,Gotham Knights
 05rbv,Samuel Basallo,BAL,C,C,RESERVE,GK,Gotham Knights
-0662o,Sebastian Walcott,TEX,SS,SS,MINORS,GK,Gotham Knights
+0662o,Sebastian Walcott,TEX,DH,SS,MINORS,GK,Gotham Knights
 03yxh,Cal Quantrill,TEX,RP,SP,RESERVE,GK,Gotham Knights
 05161,Dominic Canzone,SEA,DH,OF,ACTIVE,GK,Gotham Knights
 02i2j,Max Fried,NYY,SP,SP,ACTIVE,GK,Gotham Knights
