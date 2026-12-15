@@ -7,7 +7,7 @@ overall,round,pick,team,player,pos,mlb,type,season,nkey,is_pitcher,name,PA,pts,p
 18,2,6,City to the Shore,Nick Castellanos,OF,PHI,LS,2024,nick castellanos,False,Nick Castellanos,659.0,653.0,4.030864197530864,46.0,98.2,61.0,587.8333333333334,65.16666666666663,False,False,24.0,False,6,19.0,-13.0
 19,2,7,The Chosen Juan,Christian Walker,1B,ARI,LS,2024,christian walker,False,Christian Walker,552.0,569.0,4.376923076923077,89.0,72.4,48.0,589.5555555555555,-20.555555555555543,False,False,84.0,False,7,33.0,-26.0
 20,2,8,The Greatest Glizzy Guzzlers,Teoscar Hernandez,OF,LAD,LS,2024,teoscar hernandez,False,Teoscar Hernández,652.0,746.0,4.8441558441558445,18.0,106.0,65.0,587.8333333333334,158.16666666666663,True,False,1.0,False,8,4.0,4.0
-21,2,9,The Chosen Juan,Bryan Reynolds,OF,PIT,LA,2024,bryan reynolds,False,Bryan Reynolds,692.0,727.0,4.660256410256411,20.0,73.4,49.0,589.5555555555555,137.44444444444446,True,False,1.0,False,9,5.0,4.0
+21,2,9,The Chosen Juan,Bryan Reynolds,OF,PIT,LA,2024,bryan reynolds,False,Bryan Reynolds,692.0,726.0,4.653846153846154,21.0,73.4,49.0,589.5555555555555,136.44444444444446,True,False,1.0,False,9,5.0,4.0
 23,2,11,Some Ting Wong,Jazz Chisholm Jr.,"2B,3B,OF",MIA/NYY,LS,2024,jazz chisholm,False,Jazz Chisholm Jr.,621.0,710.0,4.829931972789115,24.0,63.2,44.0,595.0,115.0,False,False,1.0,False,10,7.0,3.0
 24,2,12,Ring the bell,Luis Arraez,"1B,2B",MIA/SD,LS,2024,luis arraez,False,Luis Arraez,672.0,629.0,4.193333333333333,55.0,139.4,87.0,565.5,63.5,False,False,28.0,False,11,22.0,-11.0
 26,3,2,Ring the bell,Anthony Santander,OF,BAL,LS,2024,anthony santander,False,Anthony Santander,665.0,717.0,4.625806451612903,22.0,123.0,75.0,587.8333333333334,129.16666666666663,True,False,1.0,False,12,6.0,6.0
@@ -23,16 +23,16 @@ overall,round,pick,team,player,pos,mlb,type,season,nkey,is_pitcher,name,PA,pts,p
 41,4,5,Some Ting Wong,Yandy Diaz,1B,TB,LS,2024,yandy diaz,False,Yandy Díaz,621.0,556.0,3.8344827586206898,96.0,114.0,70.0,587.8333333333334,-31.83333333333337,False,False,91.0,False,22,36.0,-14.0
 43,4,7,The Chosen Juan,Rhys Hoskins,1B,MIL,LS,2024,rhys hoskins,False,Rhys Hoskins,517.0,491.0,3.7480916030534353,127.0,188.4,112.0,430.3076923076923,60.69230769230768,False,False,96.0,False,23,47.0,-24.0
 44,4,8,The Greatest Glizzy Guzzlers,Alec Bohm,"1B,3B",PHI,LS,2024,alec bohm,False,Alec Bohm,606.0,608.0,4.251748251748252,66.0,156.8,95.0,504.0,104.0,True,False,38.0,False,24,25.0,-1.0
-47,4,11,Let's try this again,Ke'Bryan Hayes,3B,PIT,LS,2024,kebryan hayes,False,Ke'Bryan Hayes,396.0,309.0,3.21875,263.0,178.2,108.0,430.3076923076923,-121.30769230769232,False,False,258.0,False,25,79.0,-54.0
+47,4,11,Let's try this again,Ke'Bryan Hayes,3B,PIT,LS,2024,kebryan hayes,False,Ke'Bryan Hayes,396.0,310.0,3.2291666666666665,262.0,178.2,108.0,430.3076923076923,-120.30769230769232,False,False,258.0,False,25,79.0,-54.0
 48,4,12,Some Ting Wong,Cal Raleigh,C,SEA,LS,2024,cal raleigh,False,Cal Raleigh,628.0,683.0,4.4640522875816995,33.0,136.6,84.0,565.5,117.5,True,False,20.0,False,26,11.0,15.0
 50,5,2,Ring the bell,Yainer Diaz,"C,1B",HOU,LS,2024,yainer diaz,False,Yainer Diaz,619.0,662.0,4.472972972972973,42.0,108.0,67.0,587.8333333333334,74.16666666666663,False,False,24.0,False,27,17.0,10.0
 51,5,3,Juiced Ballz,Christian Encarnacion-Strand,1B,CIN,LS,2024,christian encarnacionstrand,False,Christian Encarnacion-Strand,123.0,90.0,3.103448275862069,445.0,131.8,81.0,574.6666666666666,-484.66666666666663,False,False,457.0,False,28,95.0,-67.0
 53,5,5,Basketball,Josh Naylor,1B,CLE,LS,2024,josh naylor,False,Josh Naylor,633.0,660.0,4.342105263157895,44.0,127.8,78.0,587.8333333333334,72.16666666666663,False,False,24.0,True,29,18.0,11.0
 54,5,6,City to the Shore,Parker Meadows,OF,DET,LS,2024,parker meadows,False,Parker Meadows,298.0,302.0,3.682926829268293,267.0,299.4,173.0,430.3076923076923,-128.30769230769232,False,False,258.0,False,30,80.0,-50.0
 56,5,8,The Greatest Glizzy Guzzlers,Jordan Walker,OF,STL,LS,2024,jordan walker,False,Jordan Walker,178.0,147.0,2.8823529411764706,387.0,119.4,74.0,587.8333333333334,-440.83333333333337,False,False,369.0,False,31,91.0,-60.0
-57,5,9,Gotham Knights,Seiya Suzuki,OF,CHC,LS,2024,seiya suzuki,False,Seiya Suzuki,585.0,663.0,5.0227272727272725,40.0,103.0,64.0,587.8333333333334,75.16666666666663,False,False,24.0,False,32,15.0,17.0
+57,5,9,Gotham Knights,Seiya Suzuki,OF,CHC,LS,2024,seiya suzuki,False,Seiya Suzuki,585.0,663.0,5.0227272727272725,39.0,103.0,64.0,587.8333333333334,75.16666666666663,True,False,24.0,False,32,15.0,17.0
 58,5,10,SS Factory,James Outman,OF,LAD,LS,2024,james outman,False,James Outman,156.0,108.0,2.0377358490566038,427.0,166.6,101.0,430.3076923076923,-322.3076923076923,False,False,425.0,False,33,93.0,-60.0
-59,5,11,Some Ting Wong,Willy Adames,SS,MIL,LS,2024,willy adames,False,Willy Adames,688.0,758.0,4.708074534161491,16.0,186.4,111.0,430.3076923076923,327.6923076923077,True,True,1.0,False,34,3.0,31.0
+59,5,11,Some Ting Wong,Willy Adames,SS,MIL,LS,2024,willy adames,False,Willy Adames,688.0,759.0,4.714285714285714,15.0,186.4,111.0,430.3076923076923,328.6923076923077,True,True,1.0,False,34,3.0,31.0
 60,5,12,Brandywine Riverhounds,Trevor Story,"2B,SS",BOS,LS,2024,trevor story,False,Trevor Story,106.0,108.0,4.153846153846154,427.0,190.0,114.0,430.3076923076923,-322.3076923076923,False,False,425.0,False,35,93.0,-58.0
 61,6,1,Basketball,Andres Gimenez,2B,CLE,LS,2024,andres gimenez,False,Andrés Giménez,633.0,594.0,3.9078947368421053,76.0,114.8,71.0,587.8333333333334,6.166666666666629,False,False,46.0,True,36,28.0,8.0
 63,6,3,Juiced Ballz,Chas McCormick,OF,HOU,LS,2024,chas mccormick,False,Chas McCormick,267.0,230.0,2.4468085106382977,314.0,151.2,90.0,557.0,-327.0,False,False,280.0,False,37,86.0,-49.0
@@ -53,7 +53,7 @@ overall,round,pick,team,player,pos,mlb,type,season,nkey,is_pitcher,name,PA,pts,p
 93,8,9,Gotham Knights,Francisco Alvarez,C,NYM,LS,2024,francisco alvarez,False,Francisco Alvarez,342.0,340.0,3.4,238.0,166.8,102.0,430.3076923076923,-90.30769230769232,False,False,253.0,False,52,74.0,-22.0
 94,8,10,SS Factory,Willson Contreras,C,STL,LS,2024,willson contreras,False,Willson Contreras,358.0,392.0,4.666666666666667,195.0,164.0,96.0,488.0,-96.0,False,False,198.0,False,53,64.0,-11.0
 95,8,11,Let's try this again,Jorge Polanco,"2B,SS",SEA,LS,2024,jorge polanco,False,Jorge Polanco,469.0,380.0,3.2203389830508473,203.0,239.0,143.0,430.3076923076923,-50.30769230769232,False,False,198.0,False,54,66.0,-12.0
-97,9,1,Basketball,Salvador Perez,"C,1B",KC,LS,2024,salvador perez,False,Salvador Perez,652.0,663.0,4.19620253164557,40.0,135.8,83.0,574.6666666666666,88.33333333333337,True,False,24.0,True,55,15.0,40.0
+97,9,1,Basketball,Salvador Perez,"C,1B",KC,LS,2024,salvador perez,False,Salvador Perez,652.0,663.0,4.19620253164557,39.0,135.8,83.0,574.6666666666666,88.33333333333337,True,False,24.0,True,55,15.0,40.0
 98,9,2,Ring the bell,TJ Friedl,OF,CIN,LA,2024,tj friedl,False,TJ Friedl,341.0,338.0,3.976470588235294,239.0,196.0,116.0,430.3076923076923,-92.30769230769232,False,False,253.0,False,56,75.0,-19.0
 99,9,3,Juiced Ballz,Ezequiel Tovar,SS,COL,LS,2024,ezequiel tovar,False,Ezequiel Tovar,695.0,681.0,4.337579617834395,34.0,202.6,120.0,430.3076923076923,250.69230769230768,True,True,20.0,False,57,12.0,45.0
 101,9,5,The Great Bambi,Jarren Duran,OF,BOS,LS,2024,jarren duran,False,Jarren Duran,735.0,887.0,5.54375,6.0,170.2,105.0,430.3076923076923,456.6923076923077,True,True,1.0,False,58,1.0,57.0
@@ -70,9 +70,9 @@ overall,round,pick,team,player,pos,mlb,type,season,nkey,is_pitcher,name,PA,pts,p
 130,11,10,SS Factory,Ryan McMahon,"2B,3B",COL,LS,2024,ryan mcmahon,False,Ryan McMahon,645.0,564.0,3.6862745098039214,94.0,231.0,135.0,430.3076923076923,133.69230769230768,True,False,90.0,False,69,35.0,34.0
 132,11,12,Brandywine Riverhounds,J.D. Martinez,UT,NYM,LS,2024,jd martinez,False,J.D. Martinez,495.0,448.0,3.7333333333333334,156.0,238.8,142.0,430.3076923076923,17.69230769230768,False,False,98.0,False,70,54.0,16.0
 134,12,2,Ring the bell,Kerry Carpenter,OF,DET,LA,2024,kerry carpenter,False,Kerry Carpenter,296.0,359.0,4.126436781609195,224.0,199.6,118.0,430.3076923076923,-71.30769230769232,False,False,251.0,False,71,69.0,2.0
-137,12,5,The Great Bambi,Brandon Lowe,"1B,2B",TB,LS,2024,brandon lowe,False,Brandon Lowe,425.0,443.0,4.140186915887851,160.0,270.4,158.0,430.3076923076923,12.69230769230768,False,False,98.0,False,72,56.0,16.0
+137,12,5,The Great Bambi,Brandon Lowe,"1B,2B",TB,LS,2024,brandon lowe,False,Brandon Lowe,425.0,443.0,4.140186915887851,161.0,270.4,158.0,430.3076923076923,12.69230769230768,False,False,98.0,False,72,56.0,16.0
 138,12,6,City to the Shore,Jeimer Candelario,"1B,3B",CIN,LS,2024,jeimer candelario,False,Jeimer Candelario,463.0,416.0,3.7142857142857144,177.0,206.8,122.0,430.3076923076923,-14.30769230769232,False,False,182.0,False,73,58.0,15.0
-139,12,7,The Chosen Juan,Jack Suwinski,OF,PIT,LA,2024,jack suwinski,False,Jack Suwinski,277.0,234.0,2.659090909090909,312.0,245.2,148.0,430.3076923076923,-196.30769230769232,False,False,280.0,False,74,85.0,-11.0
+139,12,7,The Chosen Juan,Jack Suwinski,OF,PIT,LA,2024,jack suwinski,False,Jack Suwinski,277.0,233.0,2.647727272727273,312.0,245.2,148.0,430.3076923076923,-197.30769230769232,False,False,280.0,False,74,85.0,-11.0
 141,12,9,Gotham Knights,Davis Schneider,"2B,3B,OF",TOR,LS,2024,davis schneider,False,Davis Schneider,454.0,380.0,2.814814814814815,203.0,381.4,236.0,373.8222222222222,6.177777777777806,False,False,198.0,False,75,66.0,9.0
 146,13,2,Ring the bell,Lourdes Gurriel Jr.,OF,ARI,LA,2024,lourdes gurriel,False,Lourdes Gurriel Jr.,553.0,572.0,4.3007518796992485,85.0,216.0,126.0,430.3076923076923,141.69230769230768,True,False,84.0,False,76,31.0,45.0
 149,13,5,The Great Bambi,Starling Marte,OF,NYM,LS,2024,starling marte,False,Starling Marte,370.0,394.0,4.191489361702128,192.0,227.8,134.0,430.3076923076923,-36.30769230769232,False,False,198.0,False,77,63.0,14.0
@@ -87,12 +87,12 @@ overall,round,pick,team,player,pos,mlb,type,season,nkey,is_pitcher,name,PA,pts,p
 161,14,5,The Great Bambi,Keibert Ruiz,C,WSH,LS,2024,keibert ruiz,False,Keibert Ruiz,485.0,445.0,3.5039370078740157,157.0,221.0,127.0,430.3076923076923,14.69230769230768,False,False,98.0,False,86,55.0,31.0
 162,14,6,City to the Shore,Taylor Ward,OF,LAA,LA,2024,taylor ward,False,Taylor Ward,663.0,640.0,4.102564102564102,53.0,238.6,141.0,430.3076923076923,209.69230769230768,True,True,27.0,False,87,21.0,66.0
 164,14,8,The Greatest Glizzy Guzzlers,Matt Chapman,3B,SF,LA,2024,matt chapman,False,Matt Chapman,647.0,684.0,4.441558441558442,32.0,257.2,154.0,430.3076923076923,253.69230769230768,True,True,20.0,False,88,10.0,78.0
-166,14,10,SS Factory,Sal Frelick,OF,MIL,LS,2024,sal frelick,False,Sal Frelick,524.0,486.0,3.3517241379310345,130.0,291.2,168.0,430.3076923076923,55.69230769230768,False,False,98.0,False,89,49.0,40.0
+166,14,10,SS Factory,Sal Frelick,OF,MIL,LS,2024,sal frelick,False,Sal Frelick,525.0,487.0,3.3586206896551722,130.0,291.2,168.0,430.3076923076923,56.69230769230768,False,False,98.0,False,89,49.0,40.0
 168,14,12,Brandywine Riverhounds,Bo Naylor,C,CLE,LS,2024,bo naylor,False,Bo Naylor,389.0,348.0,2.8292682926829267,231.0,231.8,137.0,430.3076923076923,-82.30769230769232,False,False,251.0,False,90,71.0,19.0
 171,15,3,Juiced Ballz,Lars Nootbaar,OF,STL,LS,2024,lars nootbaar,False,Lars Nootbaar,405.0,389.0,3.5688073394495414,199.0,241.6,146.0,430.3076923076923,-41.30769230769232,False,False,198.0,False,91,65.0,26.0
 172,15,4,SS Factory,Jackson Merrill,"SS,OF",SD,LS,2024,jackson merrill,False,Jackson Merrill,593.0,697.0,4.467948717948718,27.0,272.2,160.0,430.3076923076923,266.6923076923077,True,True,1.0,False,92,9.0,83.0
 173,15,5,The Great Bambi,Tyler O'Neill,OF,BOS,LS,2024,tyler oneill,False,Tyler O'Neill,473.0,517.0,4.575221238938053,117.0,226.4,133.0,430.3076923076923,86.69230769230768,False,False,95.0,False,93,44.0,49.0
-174,15,6,City to the Shore,Justin Turner,1B,TOR/SEA,LA,2024,justin turner,False,Justin Turner,539.0,477.0,3.431654676258993,139.0,198.4,117.0,430.3076923076923,46.69230769230768,False,False,98.0,False,94,51.0,43.0
+174,15,6,City to the Shore,Justin Turner,1B,TOR/SEA,LA,2024,justin turner,False,Justin Turner,539.0,477.0,3.431654676258993,138.0,198.4,117.0,430.3076923076923,46.69230769230768,False,False,98.0,False,94,51.0,43.0
 177,15,9,Gotham Knights,Seth Brown,"1B,OF",OAK,LS,2024,seth brown,False,Seth Brown,400.0,342.0,2.7580645161290325,237.0,446.5,276.0,260.42857142857144,81.57142857142856,False,False,253.0,False,95,73.0,22.0
 179,15,11,Let's try this again,Maikel Garcia,"2B,3B,SS",KC,LS,2024,maikel garcia,False,Maikel Garcia,626.0,605.0,3.8535031847133756,69.0,237.6,140.0,430.3076923076923,174.69230769230768,True,True,43.0,False,96,26.0,70.0
 180,15,12,Brandywine Riverhounds,Jasson Dominguez,OF,NYY,LS,2024,jasson dominguez,False,Jasson Domínguez,67.0,68.0,3.7777777777777777,474.0,415.0,256.0,313.6,-245.60000000000002,False,False,466.0,False,97,97.0,0.0
