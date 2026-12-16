@@ -1027,8 +1027,8 @@ that decide whether anyone gets a second start in the week:
 
 <div class="overlay" id="overlay"></div>
 <aside class="card" id="card" aria-label="Player page"><button class="btn small close" id="card-close" aria-label="Close player page" title="Close">✕</button><div id="card-body" class="card-body"></div></aside>
-<script src="data/lab.js?v=20261215T1603"></script>
-<script src="data/streamers.js?v=20261215T1603"></script>
+<script src="data/lab.js?v=20261216T2340"></script>
+<script src="data/streamers.js?v=20261216T2340"></script>
 <script>
 const D = window.__LAB__; D.streamers = window.__STREAM__;
 const $ = s => document.querySelector(s); const $$ = s => [...document.querySelectorAll(s)];
@@ -3167,6 +3167,8 @@ async function d27Sync(){
   const lid = D.meta.draft_league; if (!lid) return 0;
   try {
     const j = await fetch(`https://www.fantrax.com/fxea/general/getDraftResults?leagueId=${encodeURIComponent(lid)}`).then(r => r.json());
+    // Fantrax's API needs a key since 2026-12-15, and a key can't live in a public page: mark picks by hand until that's sorted
+    if (j && j.error){ D27SYNC.err = /api key/i.test(j.error.message || '') ? 'Fantrax live picks are off (its API now needs a key): mark picks by hand' : 'Fantrax unreachable here'; return 0; }
     const O = d27Load(); const picks = (j.draftPicks || []).filter(p => p.playerId && p.pick); let ch = 0;
     for (const p of picks){ const key = (D.fx || {})[p.playerId]; if (key && O.taken[key] !== p.pick){ O.taken[key] = p.pick; ch++; } }
     const made = picks.map(p => p.pick).sort((a, b) => a - b); if (JSON.stringify(made) !== JSON.stringify(O.made || [])){ O.made = made; ch++; }
@@ -4340,6 +4342,6 @@ renderGlossary(); renderValues(); renderDash(); renderToday(); buildMatchup(); b
 window.LEAGUE_ON = true; setLeague(LEAGUE, null, true);   // Philly lands where it always has (Today in season, My team after); NFBC opens its board
 </script>
 
-<script src="live.js?v=20261215T1603"></script>
+<script src="live.js?v=20261216T2340"></script>
 </body>
 </html>

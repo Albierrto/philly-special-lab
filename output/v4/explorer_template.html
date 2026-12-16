@@ -3156,6 +3156,8 @@ async function d27Sync(){
   const lid = D.meta.draft_league; if (!lid) return 0;
   try {
     const j = await fetch(`https://www.fantrax.com/fxea/general/getDraftResults?leagueId=${encodeURIComponent(lid)}`).then(r => r.json());
+    // Fantrax's API needs a key since 2026-12-15, and a key can't live in a public page: mark picks by hand until that's sorted
+    if (j && j.error){ D27SYNC.err = /api key/i.test(j.error.message || '') ? 'Fantrax live picks are off (its API now needs a key): mark picks by hand' : 'Fantrax unreachable here'; return 0; }
     const O = d27Load(); const picks = (j.draftPicks || []).filter(p => p.playerId && p.pick); let ch = 0;
     for (const p of picks){ const key = (D.fx || {})[p.playerId]; if (key && O.taken[key] !== p.pick){ O.taken[key] = p.pick; ch++; } }
     const made = picks.map(p => p.pick).sort((a, b) => a - b); if (JSON.stringify(made) !== JSON.stringify(O.made || [])){ O.made = made; ch++; }
