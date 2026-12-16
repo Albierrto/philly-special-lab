@@ -51,7 +51,12 @@ jobs:
         continue-on-error: true
         env: { ANTHROPIC_API_KEY: "${{ secrets.ANTHROPIC_API_KEY }}" }
         run: python -m breakout.analyst_lists
+      # Fantrax's API needs a key since 2026-12-15 (a single-league key from https://www.fantrax.com/developer, stored as
+      # the FANTRAX_API_KEY repository secret). Without it the sync keeps the last rosters and says so; either way the
+      # rest of the refresh runs (this step failing used to skip the build and deploy entirely).
       - name: Fantrax rosters, standings and draft order (read-only, official API)
+        continue-on-error: true
+        env: { FANTRAX_API_KEY: "${{ secrets.FANTRAX_API_KEY }}" }
         run: python -m breakout.fantrax_api
       - name: This week's streamers (schedule, probables, rosters, weather, splits)
         run: python -m breakout.pipeline_streamers
