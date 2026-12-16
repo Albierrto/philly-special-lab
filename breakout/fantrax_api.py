@@ -1,4 +1,9 @@
-"""Fantrax, read-only, through its official external API (no login, no keys: the league allows API reads).
+"""Fantrax, read-only, through its official external API.
+
+Since mid-December 2026 every call needs an API key issued by Fantrax (https://www.fantrax.com/developer, a
+single-league key for this league). It is read from the FANTRAX_API_KEY environment variable, which the refresh workflow
+fills from the repository secret of the same name; it is never written to the repo or printed. Without a key (or with
+one Fantrax rejects) the sync keeps the last synced files, says why, and exits 0 so the rest of the refresh still runs.
 
     python -m breakout.fantrax_api            # refresh data/fantrax/{rosters,standings,teams}_<season>.csv/json and the owner tables
 
@@ -6,26 +11,44 @@ Endpoints (https://www.fantrax.com/fxea/general/...): getLeagueInfo, getTeamRost
 getDraftPicks, getPlayerIds. Nothing here can change a roster, make a claim, propose a trade or post a message; it only reads.
 """
 from __future__ import annotations
-import json, re, sys, time
+import json, os, re, sys, time
 import pandas as pd
 import requests
 from . import config as C
 
 BASE = "https://www.fantrax.com/fxea/general"
 UA = {"User-Agent": "philly-special-lab/1.0 (read-only league sync)"}
+KEY = os.environ.get("FANTRAX_API_KEY", "").strip()
+
+
+class KeyNeeded(RuntimeError):
+    """Fantrax answered that this call needs a (valid) API key."""
 DRAFT_RULE = "bottom4_then_reverse"  # 9th-12th place pick 1-4 in that order, then 8th..1st pick 5..12 (fixed order, no snake)
 
 
 def _get(path: str, **params) -> dict | list:
+    if KEY: params = {**params, "apiKey": KEY}
+    last = None
     for attempt in range(3):
-        r = requests.get(f"{BASE}/{path}", params=params, headers=UA, timeout=60)
+        try:
+            # requests follows Fantrax's 307 (a single-league key call without leagueId) on its own
+            r = requests.get(f"{BASE}/{path}", params=params, headers=UA, timeout=60)
+        except requests.RequestException as e:   # never echo the URL: it carries the key
+            last = f"{path}: {type(e).__name__}"; time.sleep(2 + 3 * attempt); continue
         if r.ok:
             try:
-                return json.loads(r.content.decode("utf-8"))
+                d = json.loads(r.content.decode("utf-8"))
             except ValueError:
-                pass
+                d = None; last = f"{path}: not JSON"
+            if isinstance(d, dict) and isinstance(d.get("error"), dict):
+                msg = str(d["error"].get("message") or d["error"].get("code") or "error")
+                if re.search(r"api key", msg, re.I): raise KeyNeeded(msg)
+                raise RuntimeError(f"{path}: {msg}")
+            if d is not None: return d
+        else:
+            last = f"{path}: HTTP {r.status_code}"
         time.sleep(2 + 3 * attempt)
-    r.raise_for_status(); return {}
+    raise RuntimeError(last or f"{path}: failed")
 
 
 def league_id(season: int | None = None) -> str:
@@ -192,7 +215,17 @@ def fx_map(ids: dict, out) -> dict:
 
 
 def main(argv=None):
-    r = sync(); print(r)
+    try:
+        r = sync()
+    except KeyNeeded as e:
+        meta = C.DATA / "fantrax" / "sync_meta.json"
+        m = json.loads(meta.read_text()) if meta.exists() else {}
+        m.update(last_error=str(e)[:200], last_attempt_utc=time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()))
+        meta.write_text(json.dumps(m, indent=2))
+        print(f"Fantrax sync skipped, keeping the rosters synced {m.get('synced_utc', 'earlier')}. Fantrax says: {e}",
+              "(no FANTRAX_API_KEY secret is set)" if not KEY else "(the FANTRAX_API_KEY secret was sent and rejected)", flush=True)
+        return 0
+    print(r)
     st = pd.read_csv(C.DATA / "fantrax" / f"standings_{C.CURRENT_SEASON}.csv"); print(st[["rank", "abbrev", "team", "W", "L"]].to_string(index=False))
     print(pd.read_csv(C.DATA / "fantrax" / f"draft_slots_{C.CURRENT_SEASON + 1}.csv").to_string(index=False))
     return 0
