@@ -32,6 +32,7 @@ def _get(path: str, **params) -> dict | list:
     for attempt in range(3):
         try:
             # requests follows Fantrax's 307 (a single-league key call without leagueId) on its own
+            time.sleep(0.5)
             r = requests.get(f"{BASE}/{path}", params=params, headers=UA, timeout=60)
         except requests.RequestException as e:   # never echo the URL: it carries the key
             last = f"{path}: {type(e).__name__}"; time.sleep(2 + 3 * attempt); continue
@@ -43,6 +44,8 @@ def _get(path: str, **params) -> dict | list:
             if isinstance(d, dict) and isinstance(d.get("error"), dict):
                 msg = str(d["error"].get("message") or d["error"].get("code") or "error")
                 if re.search(r"api key", msg, re.I): raise KeyNeeded(msg)
+                if re.search(r"limited", msg, re.I) and attempt == 0:   # "This request is limited right now": one more try
+                    last = f"{path}: {msg}"; time.sleep(10); continue
                 raise RuntimeError(f"{path}: {msg}")
             if d is not None: return d
         else:
@@ -60,6 +63,13 @@ def league_id(season: int | None = None) -> str:
     print(f"WARNING: no Fantrax league id for {season} in league_config.json league_ids; using the latest configured "
           f"({max(ids) if ids else 'league_id'}). Add the {season} id once the league is created.", flush=True)
     return ids[max(ids)] if ids else cfg.get("league_id")
+
+
+def league_seasons() -> dict:
+    """{year: league id} for the key's league, newest season included (a single-league key follows the league when it
+    is renewed for a new season, which gives it a new id)."""
+    d = _get("getLeagueSeasons")
+    return {str(x["year"]): x["leagueId"] for x in (d.get("seasons") or []) if x.get("year") and x.get("leagueId")}
 
 
 def player_ids() -> dict:
@@ -159,23 +169,65 @@ def schedule(lid: str) -> dict:
 
 
 def sync(season: int | None = None) -> dict:
-    season = season or C.CURRENT_SEASON; lid = league_id(season); out = C.DATA / "fantrax"; out.mkdir(parents=True, exist_ok=True)
-    ids = player_ids(); tm = teams(lid); st = standings(lid, tm); ro = rosters(lid, tm, ids); slots = draft_slots_from_standings(st)
-    tm.to_csv(out / f"teams_{season}.csv", index=False); st.to_csv(out / f"standings_{season}.csv", index=False)
-    ro.to_csv(out / f"rosters_{season}.csv", index=False); slots.to_csv(out / f"draft_slots_{season + 1}.csv", index=False)
+    season = season or C.CURRENT_SEASON; out = C.DATA / "fantrax"; out.mkdir(parents=True, exist_ok=True)
+    cfg_p = out / "league_config.json"; cfg = json.loads(cfg_p.read_text()); cfg.setdefault("league_ids", {})
+    if KEY:   # record a renewed season (e.g. 2027) as soon as Fantrax has it
+        try:
+            new = {y: l for y, l in league_seasons().items() if cfg["league_ids"].get(y) != l}
+            if new:
+                cfg["league_ids"].update(new); cfg_p.write_text(json.dumps(cfg, indent=2, ensure_ascii=False))
+                print("Fantrax league season(s) added:", new, flush=True)
+        except KeyNeeded: raise
+        except Exception as e: print("league seasons lookup skipped:", e)
+    # Two leagues once Fantrax renews the league for next season (it gets a new id and new team ids): rosters, team names
+    # and traded picks live in the NEWEST one; standings, next year's draft order and the schedule belong to this
+    # season's league. Before the renewal both are the same league.
+    lid = league_id(season); ids_cfg = cfg["league_ids"]; cur = ids_cfg[max(ids_cfg)] if ids_cfg else lid
+    ids = player_ids(); tm = teams(cur); ro = rosters(cur, tm, ids)
+    st = slots = None
+    try:
+        tm_s = tm if lid == cur else teams(lid)
+        st = standings(lid, tm_s)
+        if not len(st) or int((st["W"] + st["L"] + st["T"]).sum()) == 0: st = None   # nothing played yet: nothing to rank
+        else: slots = draft_slots_from_standings(st)
+    except KeyNeeded:
+        if lid == cur: raise
+        print(f"standings for {season}: the key doesn't cover that season's league; keeping the standings and draft order on file", flush=True)
+    except Exception as e:
+        print(f"standings for {season} not read ({e}); keeping the standings and draft order on file", flush=True)
+    # Who took over each team at the renewal: the new team holding most of the old team's players (Fantrax player ids
+    # don't change between seasons). Saved, so last season's draft order keeps pointing at the right team later on.
+    succ = cfg.setdefault("team_successors", {}); old_p = out / f"rosters_{season}.csv"; new_ab = set(tm["abbrev"].dropna())
+    if cur != lid and old_p.exists() and len(ro):
+        old = pd.read_csv(old_p, usecols=["fantrax_id", "owner"])
+        for o, g in old.groupby("owner"):
+            if o in new_ab or o in succ: continue
+            m = ro[ro["fantrax_id"].isin(g["fantrax_id"])]["owner"].value_counts()
+            if len(m) and m.iloc[0] >= max(3, 0.3 * len(g)):
+                succ[o] = m.index[0]; print(f"team {o} is now {m.index[0]} (holds {m.iloc[0]} of its {len(g)} players)", flush=True)
+    if slots is None and (out / f"draft_slots_{season + 1}.csv").exists():
+        slots = pd.read_csv(out / f"draft_slots_{season + 1}.csv")
+    if slots is not None and succ:
+        nm = dict(zip(tm["abbrev"], tm["team"]))
+        slots["team"] = [nm.get(succ.get(x, x), t) for x, t in zip(slots["abbrev"], slots["team"])]
+        slots["abbrev"] = [succ.get(x, x) for x in slots["abbrev"]]
+    tm.to_csv(out / f"teams_{season}.csv", index=False); ro.to_csv(out / f"rosters_{season}.csv", index=False)
+    if st is not None: st.to_csv(out / f"standings_{season}.csv", index=False)
+    if slots is not None: slots.to_csv(out / f"draft_slots_{season + 1}.csv", index=False)
     # owner tables the pipelines read (player, owner, mlb): every rostered player in both files, so a two-way player
     # (Ohtani is listed as "DH" by Fantrax) is found from either side; the pipelines only keep names they know. Free agents are absent.
     cols = ["player", "pos", "mlb", "owner", "status"]
     ro[cols].to_csv(out / f"hitters_{season}.csv", index=False); ro[cols].to_csv(out / f"pitchers_{season}.csv", index=False)
     # keep the league config's team names in step
-    cfg_p = out / "league_config.json"; cfg = json.loads(cfg_p.read_text())
     names = cfg.get("fantasy_team_abbrevs", {}); names.update({a: n for a, n in zip(tm["abbrev"], tm["team"]) if a and n})
     if cfg.get("user_team_abbrev") in names: names[cfg["user_team_abbrev"]] = f"{names[cfg['user_team_abbrev']].split(' (')[0]} (Bort)"
-    cfg["fantasy_team_abbrevs"] = names; cfg[f"standings_{season}"] = st[["rank", "team", "abbrev", "W", "L", "points_for"]].to_dict(orient="records")
-    cfg[f"draft_order_{season + 1}"] = slots["team"].tolist(); cfg["draft_order_rule"] = DRAFT_RULE
+    cfg["fantasy_team_abbrevs"] = names
+    if st is not None: cfg[f"standings_{season}"] = st[["rank", "team", "abbrev", "W", "L", "points_for"]].to_dict(orient="records")
+    if slots is not None: cfg[f"draft_order_{season + 1}"] = slots["team"].tolist()
+    cfg["draft_order_rule"] = DRAFT_RULE
     # traded picks: without this every team was assumed to hold its own 15, and some hold 20 while others hold 9
     try:
-        dp = draft_picks(lid, tm)
+        dp = draft_picks(cur, tm)
         if len(dp): dp.to_csv(out / f"draft_picks_{season + 1}.csv", index=False)
     except Exception as e: print("draft pick sync failed, keeping what is on file:", e)
     try: cfg["schedule"] = schedule(lid)          # scoring periods + head-to-head, for the matchup simulator
@@ -183,7 +235,7 @@ def sync(season: int | None = None) -> dict:
     cfg_p.write_text(json.dumps(cfg, indent=2, ensure_ascii=False))
     try: fx_map(ids, out)
     except Exception as e: print("fantrax id map skipped:", e)
-    res = dict(teams=len(tm), rostered=len(ro), standings=len(st), synced_utc=time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), season=season)
+    res = dict(teams=len(tm), rostered=len(ro), standings=len(st) if st is not None else 0, league=cur, synced_utc=time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), season=season)
     (out / "sync_meta.json").write_text(json.dumps(res, indent=2))
     return res
 
