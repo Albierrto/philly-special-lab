@@ -4,7 +4,8 @@
   "league_ids": {
     "2026": "h6y78dq6mgciv7er",
     "2025": "7hhzx1iym23ergmu",
-    "2024": "6cpn6gmelpaefbcu"
+    "2024": "6cpn6gmelpaefbcu",
+    "2027": "5hfs38ckmumlk2rb"
   },
   "user_team": "Basketball",
   "user_team_abbrev": "BB",
@@ -97,7 +98,8 @@
     "THALER": "The Chosen Juan",
     "Dpf": "Baseball Phanatic",
     "FA": "Free Agent",
-    "W (Sun)": "Waivers"
+    "W (Sun)": "Waivers",
+    "Jay": "Bald Machine 15"
   },
   "draft_order_2026": [
     "Midwest MooseKnuckle Mafia",
@@ -226,7 +228,7 @@
   ],
   "draft_order_2027": [
     "The Chosen Juan",
-    "Some Ting Wong",
+    "Bald Machine 15",
     "Baseball Phanatic",
     "The Real Doctor",
     "Let’s try this again",
@@ -1298,5 +1300,8 @@
     "first_playoff_period": 22,
     "last_regular_period": 21,
     "playoff_teams": 8
+  },
+  "team_successors": {
+    "Dan": "Jay"
   }
 }
