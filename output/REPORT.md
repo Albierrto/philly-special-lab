@@ -14,7 +14,6 @@
 | Bryan Reynolds      |         31 | OF             |                   6 |       3 |           2 |       0 |                1 |                154 |        714 |        179 |                26 |
 | Brandon Marsh       |         28 | OF             |                   6 |       3 |           0 |       0 |                1 |                123 |        550 |        352 |               112 |
 | Willi Castro        |         29 | 1B/2B/3B/SS/OF |                   6 |       3 |           1 |       1 |                1 |                117 |        477 |        287 |               144 |
-| Seiya Suzuki        |         32 | OF             |                   5 |       3 |           0 |       0 |                1 |                 69 |        696 |         94 |                32 |
 | Alec Bohm           |         30 | 1B/3B          |                   6 |       3 |           1 |       1 |                1 |                 44 |        553 |        230 |               110 |
 | Nathaniel Lowe      |         31 | 1B             |                   6 |       3 |           2 |       0 |                0 |                186 |        403 |        nan |               194 |
 | J.P. Crawford       |         32 | 3B/SS          |                   6 |       3 |           1 |       0 |                0 |                152 |        394 |        312 |               196 |
@@ -44,6 +43,7 @@
 | Caleb Durbin        |         26 | 3B             |                   2 |       2 |           0 |       0 |                2 |                156 |        571 |        230 |                99 |
 | Jung Hoo Lee        |         28 | OF             |                   3 |       2 |           0 |       1 |                2 |                 18 |        566 |        249 |               103 |
 | Ty France           |         32 | 1B             |                   6 |       2 |           1 |       0 |                1 |                153 |        533 |        nan |               117 |
+| JJ Bleday           |         29 | OF             |                   5 |       2 |           1 |       0 |                1 |                148 |        518 |        nan |               123 |
 
 ## 2026 breakouts (career-best by 100+, top-75 finish, beat ADP curve)
 
@@ -54,7 +54,7 @@
 | Sal Stewart         |    23 | 1B/3B    |  700 |   756 |              65 |    691 |               113 |                  13 |            195 |
 | TJ Rumfield         |    26 | 1B       |  631 |   627 |               0 |    627 |               nan |                  60 |            454 |
 | Carter Jensen       |    23 | C        |  603 |   641 |              89 |    552 |               139 |                  52 |            216 |
-| Jake Bauers         |    31 | 1B/OF    |  578 |   658 |             336 |    322 |               316 |                  43 |            485 |
+| Jake Bauers         |    31 | 1B/OF    |  578 |   658 |             335 |    323 |               316 |                  43 |            485 |
 | Jordan Walker       |    24 | OF       |  667 |   777 |             480 |    297 |               229 |                   8 |            436 |
 | Daylen Lile         |    24 | OF       |  655 |   673 |             400 |    273 |               117 |                  39 |            112 |
 | Miguel Vargas       |    27 | 1B/3B    |  704 |   785 |             529 |    256 |               174 |                   7 |            408 |
@@ -128,7 +128,7 @@
 | Luke Raley        |    32 | 1B/OF       |  287 |   267 |                 284 |              551 |               264 |           2.52 |             1.94 | unlucky (xwOBA >> wOBA); elite bat speed; elite contact quality; skills trending up; plus speed; needs playing time |
 | Tim Tawa          |    27 | 1B/2B/3B/OF |  351 |   327 |                 235 |              575 |               169 |           1.97 |             1.85 | skills trending up; needs playing time                                                                              |
 | Esmerlyn Valdez   |    22 | OF          |  287 |   311 |                 250 |              564 |               212 |           2.47 |             1.79 | elite bat speed; elite contact quality; needs playing time; young                                                   |
-| Jose Fernandez    |    23 | 1B/3B/SS    |  222 |   198 |                 342 |              599 |                98 |           1.25 |             1.79 | plus speed; needs playing time; young                                                                               |
+| Jose Fernandez    |    23 | 1B/3B/SS    |  222 |   198 |                 342 |              599 |                97 |           1.25 |             1.79 | plus speed; needs playing time; young                                                                               |
 | Spencer Steer     |    29 | 1B/2B/OF    |  384 |   368 |                 214 |              581 |               147 |           1.92 |             1.64 | unlucky (xwOBA >> wOBA); skills trending up; plus speed; needs playing time                                         |
 | Braden Montgomery |    23 | OF          |  365 |   328 |                 232 |              572 |               183 |           1.22 |             1.5  | unlucky (xwOBA >> wOBA); needs playing time; young                                                                  |
 | Blaze Alexander   |    27 | 2B/3B/SS/OF |  289 |   299 |                 262 |              582 |               142 |           1.67 |             1.45 | needs playing time                                                                                                  |
@@ -138,7 +138,7 @@
 | Ke'Bryan Hayes    |    29 | 3B          |  242 |   124 |                 414 |              528 |               332 |           1.15 |             1.19 | unlucky (xwOBA >> wOBA); needs playing time                                                                         |
 | Patrick Bailey    |    27 | C           |  345 |   314 |                 248 |              549 |               271 |           0.81 |             1.17 | unlucky (xwOBA >> wOBA); skills trending up; needs playing time                                                     |
 | Luisangel Acuña   |    24 | 2B/SS/OF    |  224 |   206 |                 338 |              626 |                37 |           2.29 |             1.15 | unlucky (xwOBA >> wOBA); plus speed; needs playing time; young                                                      |
-| Max Clark         |    22 | OF          |  206 |   211 |                 333 |              583 |               137 |           0.86 |             1.04 | plus speed; needs playing time; young                                                                               |
+| Max Clark         |    22 | OF          |  206 |   211 |                 333 |              582 |               142 |           0.86 |             1.04 | plus speed; needs playing time; young                                                                               |
 | Ryan Jeffers      |    29 | C           |  369 |   394 |                 196 |              591 |               112 |           1.18 |             0.92 | skills trending up; plus approach; needs playing time                                                               |
 | Luis Lara         |    22 | OF          |  212 |   192 |                 347 |              566 |               206 |           0.72 |             0.84 | needs playing time; young                                                                                           |
 | Hao-Yu Lee        |    23 | 2B/3B       |  364 |   345 |                 223 |              562 |               220 |           0.57 |             0.61 | needs playing time; young                                                                                           |
@@ -150,14 +150,14 @@
 | Matt Vierling     |    30 | OF          |  291 |   232 |                 307 |              589 |               116 |           0.58 |             0.38 | unlucky (xwOBA >> wOBA); needs playing time                                                                         |
 | Edmundo Sosa      |    30 | 2B/3B/SS/OF |  250 |   255 |                 291 |              612 |                68 |           0.51 |             0.35 | unlucky (xwOBA >> wOBA); plus speed; needs playing time                                                             |
 | Joe Mack          |    24 | C           |  330 |   346 |                 222 |              577 |               162 |           0.6  |             0.28 | elite bat speed; needs playing time; young                                                                          |
-| José Tena         |    25 | 2B/3B/OF    |  288 |   261 |                 287 |              543 |               288 |           1.17 |             0.23 | skills trending up; needs playing time                                                                              |
+| José Tena         |    25 | 2B/3B/OF    |  288 |   261 |                 287 |              543 |               287 |           1.17 |             0.23 | skills trending up; needs playing time                                                                              |
 | Luis Rengifo      |    29 | 2B/3B/OF    |  354 |   296 |                 264 |              531 |               325 |          -0.21 |             0.23 | unlucky (xwOBA >> wOBA); skills trending up; needs playing time                                                     |
 | Amed Rosario      |    31 | 3B          |  244 |   222 |                 322 |              577 |               162 |           0.42 |             0.22 | plus speed; needs playing time                                                                                      |
 | Taylor Trammell   |    29 | OF          |  289 |   232 |                 307 |              567 |               204 |           0.5  |             0.2  | elite bat speed; needs playing time                                                                                 |
 | Konnor Griffin    |    20 | SS          |  339 |   371 |                 212 |              645 |                21 |           2.18 |             0.16 | plus speed; needs playing time; young                                                                               |
-| Owen Caissie      |    24 | OF          |  330 |   333 |                 229 |              586 |               131 |           1.77 |             0.15 | elite contact quality; needs playing time; young                                                                    |
+| Owen Caissie      |    24 | OF          |  330 |   333 |                 229 |              586 |               130 |           1.77 |             0.15 | elite contact quality; needs playing time; young                                                                    |
 | Jose Siri         |    31 | OF          |  251 |   271 |                 280 |              618 |                51 |           0.44 |             0.12 | elite contact quality; plus speed; needs playing time                                                               |
-| Brice Matthews    |    24 | 2B/SS/OF    |  233 |   190 |                 349 |              537 |               307 |           0.43 |             0.11 | plus speed; needs playing time; young                                                                               |
+| Brice Matthews    |    24 | 2B/SS/OF    |  233 |   190 |                 349 |              538 |               304 |           0.43 |             0.11 | plus speed; needs playing time; young                                                                               |
 | Lane Thomas       |    31 | OF          |  374 |   358 |                 218 |              578 |               158 |           0.52 |             0.1  | plus speed; needs playing time                                                                                      |
 | Colton Cowser     |    26 | OF          |  392 |   366 |                 215 |              577 |               162 |           1.01 |             0.01 | needs playing time                                                                                                  |
 | Dylan Beavers     |    25 | OF          |  363 |   340 |                 225 |              589 |               116 |           0.85 |             0.01 | plus speed; needs playing time; young                                                                               |
@@ -168,7 +168,7 @@
 |:--------------------|----:|----------:|--------------------:|---------------:|------------:|------------:|
 | 2021->2022 held out | 267 |     0.553 |               0.426 |          0.381 |       0.085 |       0.12  |
 | 2022->2023 held out | 261 |     0.614 |               0.493 |          0.392 |       0.093 |       0.11  |
-| 2023->2024 held out | 278 |     0.592 |               0.444 |          0.428 |       0.087 |       0.118 |
+| 2023->2024 held out | 278 |     0.592 |               0.444 |          0.429 |       0.087 |       0.118 |
 | 2024->2025 held out | 265 |     0.597 |               0.515 |          0.387 |       0.083 |       0.1   |
 | 2025->2026 held out | 263 |     0.493 |               0.356 |          0.323 |       0.086 |       0.112 |
 
@@ -189,14 +189,14 @@
 | Ty France          | 1B    |    32 |  500 |   533 |                 117 |        434 |         163 |            -3.22 |                                                                                                 |
 | Corey Seager       | SS    |    32 |  436 |   408 |                 192 |        410 |         178 |            -2.9  | unlucky (xwOBA >> wOBA); elite contact quality; needs playing time                              |
 | Cole Carrigg       | CF    |    24 |  372 |   425 |                 180 |        379 |         201 |            -0.15 | plus speed; needs playing time; young                                                           |
-| Logan Gilbert      | SP    |   nan |  nan |   nan |                 nan |        nan |         nan |           nan    | nan                                                                                             |
-| Tyler Glasnow      | SP    |   nan |  nan |   nan |                 nan |        nan |         nan |           nan    | nan                                                                                             |
-| Dylan Cease        | SP    |   nan |  nan |   nan |                 nan |        nan |         nan |           nan    | nan                                                                                             |
-| Leo Bernal         | C     |   nan |  nan |   nan |                 nan |        nan |         nan |           nan    | nan                                                                                             |
 | Bryan Woo          | SP    |   nan |  nan |   nan |                 nan |        nan |         nan |           nan    | nan                                                                                             |
-| Logan Henderson    | SP    |   nan |  nan |   nan |                 nan |        nan |         nan |           nan    | nan                                                                                             |
-| Trevor Rogers      | SP    |   nan |  nan |   nan |                 nan |        nan |         nan |           nan    | nan                                                                                             |
+| Seth Hernandez     | SP    |   nan |  nan |   nan |                 nan |        nan |         nan |           nan    | nan                                                                                             |
+| Tyler Glasnow      | SP    |   nan |  nan |   nan |                 nan |        nan |         nan |           nan    | nan                                                                                             |
 | Ian Seymour        | RP    |   nan |  nan |   nan |                 nan |        nan |         nan |           nan    | nan                                                                                             |
 | Payton Tolle       | SP    |   nan |  nan |   nan |                 nan |        nan |         nan |           nan    | nan                                                                                             |
 | Rainiel Rodriguez  | C     |   nan |  nan |   nan |                 nan |        nan |         nan |           nan    | nan                                                                                             |
-| Seth Hernandez     | SP    |   nan |  nan |   nan |                 nan |        nan |         nan |           nan    | nan                                                                                             |
+| Logan Gilbert      | SP    |   nan |  nan |   nan |                 nan |        nan |         nan |           nan    | nan                                                                                             |
+| Dylan Cease        | SP    |   nan |  nan |   nan |                 nan |        nan |         nan |           nan    | nan                                                                                             |
+| Logan Henderson    | SP    |   nan |  nan |   nan |                 nan |        nan |         nan |           nan    | nan                                                                                             |
+| Leo Bernal         | C     |   nan |  nan |   nan |                 nan |        nan |         nan |           nan    | nan                                                                                             |
+| Trevor Rogers      | SP    |   nan |  nan |   nan |                 nan |        nan |         nan |           nan    | nan                                                                                             |
